@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Employee Search</title>
+</head>
+<body>
+  <div style="margin-bottom: 20px;">
+    <a href="/"><button>Home</button></a>
+    <a href="/update"><button>Updation</button></a>
+  </div>
+
+  <form action="/search" method="POST">
+    <input type="text" name="name" placeholder="Enter employee name" required />
+    <button type="submit">Search</button>
+  </form>
+
+  <% if (employee) { %>
+    <h3>Employee Details:</h3>
+    <p>Name: <%= employee.name %></p>
+    <p>Salary: <%= employee.salary %></p>
+    <p>Age: <%= employee.age %></p>
+    <p>Mobile Number: <%= employee.mobileNumber %></p>
+  <% } else if (cleared) { %>
+    <p>Search cleared. Enter a name to search.</p>
+  <% } %>
+</body>
+</html>
